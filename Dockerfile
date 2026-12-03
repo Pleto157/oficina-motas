@@ -1,0 +1,36 @@
+FROM php:8.2-apache
+
+# Instalar dependências do sistema e extensões PHP necessárias
+RUN apt-get update && apt-get install -y \
+    git \
+    curl \
+    libpng-dev \
+    libonig-dev \
+    libxml2-dev \
+    zip \
+    unzip \
+    && docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd
+
+# Ativar mod_rewrite do Apache para as rotas do Laravel
+RUN a2enmod rewrite
+
+# Apontar o DocumentRoot do Apache para a pasta public/ do Laravel
+ENV APACHE_DOCUMENT_ROOT /var/www/html/public
+RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf
+RUN sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
+
+# Instalar Composer
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+
+WORKDIR /var/www/html
+COPY . .
+
+# Instalar dependências PHP sem pacotes de desenvolvimento
+RUN composer install --no-dev --optimize-autoloader
+
+# Dar permissões às pastas de cache e storage
+RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
+
+EXPOSE 80
+
+CMD ["apache2-foreground"]
