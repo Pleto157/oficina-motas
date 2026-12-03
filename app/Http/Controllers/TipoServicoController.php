@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\TipoServico;
 use Illuminate\Http\Request;
-use CloudinaryLabs\CloudinaryLaravel\Facades\Cloudinary;
+use Cloudinary\Api\Upload\UploadApi;
 
 class TipoServicoController extends Controller
 {
@@ -35,9 +35,9 @@ class TipoServicoController extends Controller
             'imagem.max' => 'A imagem não pode ultrapassar os 2MB.',
         ]);
 
-        $imagemUrl = 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800';
         if ($request->hasFile('imagem')) {
-            $imagemUrl = Cloudinary::upload($request->file('imagem')->getRealPath())->getSecurePath();
+            $upload = (new UploadApi())->upload($request->file('imagem')->getRealPath());
+            $imagemUrl = $upload['secure_url'];
         }
 
         TipoServico::create([
@@ -71,8 +71,9 @@ class TipoServicoController extends Controller
         $dados = $request->only(['nome', 'descricao']);
 
         if ($request->hasFile('imagem')) {
-            $dados['imagem_url'] = Cloudinary::upload($request->file('imagem')->getRealPath())->getSecurePath();
-        }
+                $upload = (new UploadApi())->upload($request->file('imagem')->getRealPath());
+                $dados['imagem_url'] = $upload['secure_url'];
+            }
 
         $tipo->update($dados);
 

@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Servico;
 use App\Models\TipoServico;
 use Illuminate\Http\Request;
-use CloudinaryLabs\CloudinaryLaravel\Facades\Cloudinary;
+use Cloudinary\Api\Upload\UploadApi;
 
 class ServicoController extends Controller
 {
@@ -48,7 +48,8 @@ class ServicoController extends Controller
             'imagem.max' => 'A imagem não pode ter mais de 2MB.',
         ]);
 
-        $imagemUrl = Cloudinary::upload($request->file('imagem')->getRealPath())->getSecurePath();
+        $upload = (new UploadApi())->upload($request->file('imagem')->getRealPath());
+        $imagemUrl = $upload['secure_url'];
 
         Servico::create([
             'tipo_servico_id' => $request->tipo_servico_id,
@@ -88,10 +89,10 @@ class ServicoController extends Controller
             'imagem.max' => 'A imagem não pode ter mais de 2MB.',
         ]);
 
-        $dados = $request->only([
-            'tipo_servico_id', 'titulo', 'modelo_mota', 'descricao',
-            'pecas_incluidas', 'preco', 'tempo_estimado_horas'
-        ]);
+       if ($request->hasFile('imagem')) {
+            $upload = (new UploadApi())->upload($request->file('imagem')->getRealPath());
+            $dados['imagem_url'] = $upload['secure_url'];
+        }
 
         if ($request->hasFile('imagem')) {
             $dados['imagem_url'] = Cloudinary::upload($request->file('imagem')->getRealPath())->getSecurePath();
