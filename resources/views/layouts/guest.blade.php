@@ -13,6 +13,25 @@
 
         <!-- Scripts -->
         <script src="https://cdn.tailwindcss.com"></script>
+        <style>
+            input[type="text"],
+            input[type="number"],
+            input[type="email"],
+            input[type="password"],
+            input[type="date"],
+            select,
+            textarea {
+                border: 1px solid #d1d5db !important;
+                border-radius: 0.375rem;
+                padding: 0.5rem 0.75rem;
+                background-color: #ffffff;
+            }
+            input:focus, select:focus, textarea:focus {
+                outline: none;
+                border-color: #ea580c !important;
+                box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.2);
+            }
+        </style>
     </head>
     <body class="font-sans text-gray-900 antialiased">
         <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">

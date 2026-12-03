@@ -101,7 +101,7 @@
             </div>
         @empty
             <div class="col-span-3 bg-white p-8 rounded-xl text-center border border-gray-200">
-                <p class="text-gray-500">Nenhum serviço encontrado com esses critérios. Faça login como Admin para adicionar serviços.</p>
+                <p class="text-gray-500">Nenhum serviço encontrado com esses critérios.</p>
             </div>
         @endforelse
     </div>

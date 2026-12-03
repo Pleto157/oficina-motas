@@ -5,6 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MotoFix Madeira - Oficina Especializada em Motociclos</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    input[type="password"],
+    input[type="date"],
+    select,
+    textarea {
+        border: 1px solid #d1d5db !important;
+        border-radius: 0.375rem;
+        padding: 0.5rem 0.75rem;
+        background-color: #ffffff;
+    }
+    input:focus, select:focus, textarea:focus {
+        outline: none;
+        border-color: #ea580c !important;
+        box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.2);
+    }
+</style>
 </head>
 <body class="bg-gray-100 text-gray-800 flex flex-col min-h-screen">
 
